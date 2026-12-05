@@ -1,0 +1,11 @@
+[project]
+name = "asic-puzzle-2026"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gdsfactory>=9.47.0",
+    "klayout>=0.30.10",
+    "librelane>=3.0.6",
+]
