@@ -1,6 +1,6 @@
 #include <fstream>
 #include <iostream>
-#include <map>
+#include <vector>
 #include <string_view>
 
 // string_view is read-only
@@ -14,45 +14,29 @@ int main() {
   // Start of main program
   std::ifstream file2("day3.txt");
   std::string lineIn{};
-  std::map<std::pair<int, int>, int> treeMap{};
-
-  size_t i = 0;
-  size_t j = 0;
-  while (std::getline(file2, lineIn)) {
-    i++;
-    j = 0;
-    for (char c : lineIn) {
-      j++;
-      if (c == '#') {
-        treeMap[{i, j}] = '#';
-        std::cout << '#';
-      } else {
-        std::cout << '.';
-      }
-    }
-    std::cout << std::endl;
-  }
-
-  int sq_size = 1;
   int num_sqs = 0;
-  for (const auto &[pos, val] : treeMap) {
-    sq_size = 1;
-    for (int i = 0; i < 141; i++) {
-      auto it = treeMap.find({pos.first, pos.second + sq_size}); // rtree
-      if (it != treeMap.end()) {
-        it = treeMap.find({pos.first + sq_size, pos.second});
-        if (it != treeMap.end()) {
-          it = treeMap.find({pos.first + sq_size, pos.second + sq_size});
-          if (it != treeMap.end()) {
-            num_sqs++;
-          }
-        }
-      }
 
-      sq_size++;
-    }
+  std::vector<std::vector<bool>> grid;
+
+  while (std::getline(file2, lineIn)) {
+      grid.push_back({});
+      for (char c : lineIn) grid.back().push_back(c == '#');
   }
 
+  int rows = grid.size();
+  int cols = grid[0].size();
+
+  for (int r = 1; r <= rows; r++) {
+      for (int c = 1; c <= cols; c++) {
+          if (!grid[r-1][c-1]) continue;
+          for (int sq = 1; r + sq <= rows && c + sq <= cols; sq++) {
+              if (grid[r-1][c-1] && grid[r-1+sq][c-1] && grid[r-1][c-1+sq] && grid[r-1+sq][c-1+sq]) {
+                  num_sqs++;
+              }
+          }
+      }
+  }
+  
   std::cout << num_sqs << std::endl;
 
   return 0;

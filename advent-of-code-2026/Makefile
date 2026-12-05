@@ -1,12 +1,16 @@
-CXX=g++
-CXXFLAGS=-Wall
-SRCS=$(wildcard *.cpp)
-EXECS=$(patsubst %.cpp,%,$(SRCS))
+CXX = g++
+CXXFLAGS = -Wall
+BUILD := build
+SRCS := $(wildcard *.cpp)
+EXECS := $(patsubst %.cpp,$(BUILD)/%,$(SRCS))
 
 all: $(EXECS)
 
-%: %.cpp
+$(BUILD):
+	mkdir -p $@
+
+$(BUILD)/%: %.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
 clean:
-	rm -rf $(EXECS)
+	rm -rf $(BUILD)  
